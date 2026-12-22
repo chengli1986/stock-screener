@@ -289,6 +289,7 @@ flowchart LR
   - **Note (2026-10-08)**: push2delay itself started returning 502 to this EC2 on 2026-09-25 (canary fundamentals 0-11/15 for two weeks). `phase0_spike.py` fundamentals now use Tencent qt (`1d09157`) — valuation fields only (PE TTM / market cap, PB A-share only); ROE / growth / margins are reported as `missing_expected`. The snapshot job's push2delay fallback is therefore dead too; Tencent is effectively its only source.
 - Technical analysis: pandas-ta
 - LLM: GPT-4.1-mini (sentiment batch) + Gemini 2.5 Pro (reports) with fallback chain
+- Research-data Claude calls (`scripts/_claude_max.py`, used by research-peers monthly and research-report-data yearly): Max plan via `claude --print`, isolated since 2026-12-22 (PR #3) — `--tools "" --strict-mcp-config --no-session-persistence`, auto-memory off, private 0700 temp cwd. Measured 47,532 → 11,364 input tokens per call; guarded by `tests/test_claude_max.py` (suite: 706 tests)
 - Storage: JSONL + SQLite
 - Output: HTML email (MVP), Web UI (post-validation)
 
