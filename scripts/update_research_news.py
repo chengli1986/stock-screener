@@ -42,6 +42,7 @@ _TRANSIENT_PROBE_ERRORS = (json.JSONDecodeError, TimeoutError, OSError)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from news_rules import LAYER_LABEL, LAYER_ORDER, classify, group_events  # noqa: E402
+from cninfo_http import ensure_cninfo_headers  # noqa: E402
 
 
 def call_with_timeout(fn, timeout_s: int, label: str = ""):
@@ -130,6 +131,7 @@ def fetch_cninfo_announcements(code: str, days: int = WINDOW_DAYS) -> list[dict]
     def _query(window_days: int):
         import akshare as ak
 
+        ensure_cninfo_headers()  # 巨潮拒绝非浏览器 UA（HTTP 555），见 cninfo_http.py
         end = date.today()
         start = end - timedelta(days=window_days)
         return ak.stock_zh_a_disclosure_report_cninfo(

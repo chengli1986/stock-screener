@@ -52,6 +52,7 @@ BJT = timezone(timedelta(hours=8))
 # 分部营收提取统一走 Max 订阅，不用 ANTHROPIC_API_KEY 按量计费（用户明确要求）。
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _claude_max import call_claude_max  # noqa: E402
+from cninfo_http import ensure_cninfo_headers  # noqa: E402
 
 
 # ── helpers ────────────────────────────────────────────────────────────────────
@@ -296,6 +297,7 @@ _SEG_PAGE_CATS: dict[str, list[str]] = {
 def _find_annual_report_url(symbol: str) -> tuple[str, str, str] | None:
     start = (datetime.now(BJT) - timedelta(days=365 * 2)).strftime("%Y%m%d")
     end = datetime.now(BJT).strftime("%Y%m%d")
+    ensure_cninfo_headers()  # 巨潮拒绝非浏览器 UA（HTTP 555），见 cninfo_http.py
     df = ak.stock_zh_a_disclosure_report_cninfo(
         symbol=symbol, market="沪深京", keyword="年度报告",
         start_date=start, end_date=end,
