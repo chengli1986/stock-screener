@@ -17,7 +17,7 @@ A-share + HK stock screener: multi-layer funnel → multi-factor scoring → LLM
 ## Structure
 - `scripts/` — pipeline + research-data updaters (`update_research_*.py`), `growth_gate_probe.py`, `phase0_spike.py`, `probe_eastmoney.py`.
 - `config/` — universe + scoring config (**single source of truth — edit here, not in code**).
-- `tests/` — pytest (16). `artifacts/`, `docs/`.
+- `tests/` — pytest (725). `artifacts/`, `docs/`.
 
 ## Key Facts / Gotchas
 - The `update_research_*.py` scripts write snapshots consumed by the docs site; keep their output schema stable.
