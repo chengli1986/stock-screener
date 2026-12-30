@@ -48,6 +48,7 @@ MAX_RD_YEARS = 6
 # 研报模块 LLM 统一走 Max 订阅，不用 ANTHROPIC_API_KEY 按量计费（用户明确要求）。
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _claude_max import call_claude_max  # noqa: E402
+from cninfo_http import ensure_cninfo_headers  # noqa: E402
 
 
 # ── helper ─────────────────────────────────────────────────────────────────────
@@ -204,6 +205,7 @@ def _find_annual_report_url(symbol: str, exchange: str) -> tuple[str, str, str] 
     start_date = (datetime.now(BJT) - timedelta(days=365 * 2)).strftime("%Y%m%d")
     end_date = datetime.now(BJT).strftime("%Y%m%d")
 
+    ensure_cninfo_headers()  # 巨潮拒绝非浏览器 UA（HTTP 555），见 cninfo_http.py
     try:
         df = ak.stock_zh_a_disclosure_report_cninfo(
             symbol=symbol,

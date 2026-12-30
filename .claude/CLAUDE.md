@@ -4,7 +4,7 @@
 A-share + HK stock screener: multi-layer funnel → multi-factor scoring → LLM-assisted research reports → backtest validation.
 
 ## Develop / Test
-- **Run tests**: `python3 -m pytest tests/ -q`  (16 tests)
+- **Run tests**: `~/stock-env/bin/python3 -m pytest tests/ -q`  (725 tests as of 2026-12-30)
 - Python 3; market/financial data fetchers (see `config/` + `requirements`).
 
 ## Architecture (funnel)
@@ -17,8 +17,9 @@ A-share + HK stock screener: multi-layer funnel → multi-factor scoring → LLM
 ## Structure
 - `scripts/` — pipeline + research-data updaters (`update_research_*.py`), `growth_gate_probe.py`, `phase0_spike.py`, `probe_eastmoney.py`.
 - `config/` — universe + scoring config (**single source of truth — edit here, not in code**).
-- `tests/` — pytest (16). `artifacts/`, `docs/`.
+- `tests/` — pytest (725). `artifacts/`, `docs/`.
 
 ## Key Facts / Gotchas
 - The `update_research_*.py` scripts write snapshots consumed by the docs site; keep their output schema stable.
 - Data-source return types vary — coerce dates with `pd.to_datetime()` before use.
+- cninfo/巨潮 rejects non-browser User-Agents (HTTP 555, empty body, since 2026-12-29): call `cninfo_http.ensure_cninfo_headers()` before any akshare cninfo lookup; don't upgrade akshare without re-checking it (verified on 1.18.25).
