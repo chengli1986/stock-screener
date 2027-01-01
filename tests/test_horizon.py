@@ -33,10 +33,10 @@ from datetime import date
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("_horizon", _ROOT / "scripts" / "_horizon.py")
-hz = importlib.util.module_from_spec(_spec)
-sys.modules["_horizon"] = hz
-_spec.loader.exec_module(hz)
+# 复用 conftest 已导入、已钉住「今天」的那一份；重新 exec 一份会替换掉
+# sys.modules["_horizon"]，之后的快照测试就又看到真实日历了（2027-01-01 实测）。
+sys.path.insert(0, str(_ROOT / "scripts"))
+import _horizon as hz  # noqa: E402
 
 
 class TestHorizonYears:

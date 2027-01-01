@@ -63,3 +63,33 @@ def write_auto_consensus(data_dir, key: str, estimates: dict) -> None:
     (data_dir / f"{key}-consensus.json").write_text(
         json.dumps({"symbol": key, "estimates": estimates}, ensure_ascii=False),
         encoding="utf-8")
+
+
+# ── 预测视界的「今天」固定住（2027-01-01）─────────────────────────────────────
+# `_horizon.horizon_years()` 按日历滚动（用户 2026-08-05 定：当年+次年）。
+# 快照／告警类测试的夹具写的是 2026E/2027E，却没固定今天，于是 2027-01-01
+# 一到 7 个测试一起红——生产行为正确，错在测试拿真实日历当输入。
+# 这里把 `_horizon` 看到的「今天」钉在 2026-08-15（夹具写成时的视界）；
+# 显式传 `today=` 的调用（test_horizon 的滚动用例）不受影响。
+import datetime as _dt
+import sys as _sys
+
+
+_HORIZON_TODAY = _dt.date(2026, 8, 15)
+
+
+class _FrozenDate(_dt.date):
+    @classmethod
+    def today(cls):
+        return _HORIZON_TODAY
+
+
+# 在 conftest 导入时就钉住（早于任何测试模块导入）：有的测试文件在模块顶层
+# 就调 horizon_years()（如 test_revision_momentum_wiring.py 的 `Y = ...[1]`），
+# 用 fixture 钉就晚了一步，顶层算出的年份与用例里的对不上。
+_scripts = str(Path(__file__).resolve().parents[1] / "scripts")
+if _scripts not in _sys.path:
+    _sys.path.insert(0, _scripts)
+import _horizon  # noqa: E402
+
+_horizon._date = _FrozenDate
