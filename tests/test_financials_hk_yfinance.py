@@ -145,3 +145,16 @@ def test_zero_revenue_does_not_divide_by_zero():
         {"Total Revenue": {"2025": 0}, "Gross Profit": {"2025": 1e8}}, {}, {}, years=["2025"])
 
     assert rows[-1]["gross_margin_pct"] is None
+
+
+def test_operating_revenue_used_when_total_revenue_row_is_gone():
+    """2027-01 起 Yahoo 只给 "Operating Revenue"；之前月更把智谱营收写成了空。"""
+    income = {"Operating Revenue": {"2025": 7.24e8}}
+    rows = urf.build_hk_annual(income, {}, {}, years=["2025"])
+    assert rows[0]["revenue_yi"] == 7.24
+
+
+def test_total_revenue_preferred_over_operating_revenue():
+    income = {"Total Revenue": {"2025": 7.24e8}, "Operating Revenue": {"2025": 6.0e8}}
+    rows = urf.build_hk_annual(income, {}, {}, years=["2025"])
+    assert rows[0]["revenue_yi"] == 7.24
