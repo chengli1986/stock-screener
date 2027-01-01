@@ -178,7 +178,9 @@ def fetch_overseas_peer(cfg: dict) -> dict:
     col = fin.columns[0]
     fiscal_label = f"FY{col.year}"
 
-    rev = _safe(fin.loc["Total Revenue", col]) if "Total Revenue" in fin.index else None
+    # 2027-01 起 Yahoo 不再给 "Total Revenue" 行，只剩 "Operating Revenue"（实测 COHR/AAOI/LITE/NVDA）
+    rev_row = next((k for k in ("Total Revenue", "Operating Revenue") if k in fin.index), None)
+    rev = _safe(fin.loc[rev_row, col]) if rev_row else None
     net = _safe(fin.loc["Net Income", col]) if "Net Income" in fin.index else None
     gp = _safe(fin.loc["Gross Profit", col]) if "Gross Profit" in fin.index else None
 

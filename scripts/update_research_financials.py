@@ -275,7 +275,8 @@ def build_hk_annual(income: dict, balance: dict, cashflow: dict, years: list[str
     ROE = -47.18 / -80.93 = **+58.3%**，负负得正后看起来像高盈利——是假象。
     另置 `equity_negative` 让页面能说明「为什么没有 ROE」。
     """
-    rev = _pick(income, "Total Revenue")
+    # 2027-01 起 Yahoo 不再给 "Total Revenue" 行，只剩 "Operating Revenue"（实测 2513.HK/COHR/NVDA）
+    rev = _pick(income, "Total Revenue", "Operating Revenue")
     gp = _pick(income, "Gross Profit")
     ni = _pick(income, "Net Income Common Stockholders", "Net Income")
     eq = _pick(balance, "Stockholders Equity", "Common Stock Equity")
