@@ -4,7 +4,7 @@
 A-share + HK stock screener: multi-layer funnel → multi-factor scoring → LLM-assisted research reports → backtest validation.
 
 ## Develop / Test
-- **Run tests**: `~/stock-env/bin/python3 -m pytest tests/ -q`  (729 tests as of 2027-01-01; 7 horizon/snapshot tests fail since 2027-01-01, pre-existing)
+- **Run tests**: `~/stock-env/bin/python3 -m pytest tests/ -q`  (729 tests as of 2027-01-01; conftest pins the horizon's today to 2026-08-15)
 - Python 3; market/financial data fetchers (see `config/` + `requirements`).
 
 ## Architecture (funnel)
